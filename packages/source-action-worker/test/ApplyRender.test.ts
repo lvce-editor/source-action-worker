@@ -1,4 +1,5 @@
 import { test, expect, jest } from '@jest/globals'
+import type { RenderCommand } from '../src/parts/RenderCommand/RenderCommand.ts'
 import type { SourceActionState } from '../src/parts/SourceActionState/SourceActionState.ts'
 import { applyRender } from '../src/parts/ApplyRender/ApplyRender.ts'
 import { createDefaultState } from '../src/parts/CreateDefaultState/CreateDefaultState.ts'
@@ -16,7 +17,7 @@ test.skip('applyRender should return empty array for empty diffResult', () => {
 test.skip('applyRender should call getRenderer for each diff type', () => {
   const oldState = createDefaultState()
   const newState = createDefaultState()
-  const mockRenderer = jest.fn((oldState: SourceActionState, newState: SourceActionState): readonly any[] => {
+  const mockRenderer = jest.fn((oldState: SourceActionState, newState: SourceActionState): RenderCommand => {
     return ['mock command']
   })
   const getRendererSpy = jest.spyOn(GetRenderer, 'getRenderer').mockReturnValue(mockRenderer)
@@ -35,7 +36,7 @@ test.skip('applyRender should call getRenderer for each diff type', () => {
 test.skip('applyRender should pass oldState and newState to renderer', () => {
   const oldState = createDefaultState()
   const newState = createDefaultState()
-  const mockRenderer = jest.fn((oldState: SourceActionState, newState: SourceActionState): readonly any[] => {
+  const mockRenderer = jest.fn((oldState: SourceActionState, newState: SourceActionState): RenderCommand => {
     return ['mock command']
   })
   const getRendererSpy = jest.spyOn(GetRenderer, 'getRenderer').mockReturnValue(mockRenderer)

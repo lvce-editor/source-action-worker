@@ -4,8 +4,8 @@ export const getListHeight = (itemsLength: number, itemHeight: number, maxHeight
   Assert.number(itemsLength)
   Assert.number(itemHeight)
   Assert.number(maxHeight)
-  const emptyMessageHeight = 40
   if (itemsLength === 0) {
+    const emptyMessageHeight = 40
     return emptyMessageHeight
   }
   const headerHeight = 26
