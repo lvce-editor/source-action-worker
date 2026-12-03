@@ -1,7 +1,8 @@
+import type { Change } from '../Change/Change.ts'
 import * as EditorWorker from '../EditorWorker/EditorWorker.ts'
 import * as ExtensionManagementWorker from '../ExtensionManagementWorker/ExtensionManagementWorker.ts'
 
-export const getEdits = async (editorId: number, kind = 'source.organizeImports'): Promise<readonly any[]> => {
+export const getEdits = async (editorId: number, kind = 'source.organizeImports'): Promise<readonly Change[]> => {
   const [languageId, text, uri] = await Promise.all([
     EditorWorker.invoke('Editor.getLanguageId', editorId),
     EditorWorker.invoke('Editor.getText', editorId),

@@ -7,7 +7,10 @@ test('isEqual - same items and focusedIndex', () => {
   const oldState: SourceActionState = {
     ...createDefaultState(),
     focusedIndex: 1,
-    items: ['item1', 'item2'] as any[],
+    items: [
+      { isFocused: false, name: 'item1' },
+      { isFocused: true, name: 'item2' },
+    ],
   }
   const newState: SourceActionState = {
     ...oldState,
@@ -23,12 +26,18 @@ test('isEqual - different items', () => {
   const oldState: SourceActionState = {
     ...createDefaultState(),
     focusedIndex: 1,
-    items: ['item1', 'item2'] as any,
+    items: [
+      { isFocused: false, name: 'item1' },
+      { isFocused: true, name: 'item2' },
+    ],
   }
   const newState: SourceActionState = {
     ...createDefaultState(),
     focusedIndex: 1,
-    items: ['item1', 'item3'] as any,
+    items: [
+      { isFocused: false, name: 'item1' },
+      { isFocused: true, name: 'item3' },
+    ],
   }
 
   const result = isEqual(oldState, newState)
@@ -40,12 +49,18 @@ test('isEqual - different focusedIndex', () => {
   const oldState: SourceActionState = {
     ...createDefaultState(),
     focusedIndex: 1,
-    items: ['item1', 'item2'] as any,
+    items: [
+      { isFocused: false, name: 'item1' },
+      { isFocused: true, name: 'item2' },
+    ],
   }
   const newState: SourceActionState = {
     ...createDefaultState(),
     focusedIndex: 0,
-    items: ['item1', 'item2'] as any,
+    items: [
+      { isFocused: false, name: 'item1' },
+      { isFocused: true, name: 'item2' },
+    ],
   }
 
   const result = isEqual(oldState, newState)

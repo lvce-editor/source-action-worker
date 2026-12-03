@@ -4,7 +4,7 @@ import * as Create from '../Create/Create.ts'
 import * as Diff2 from '../Diff2/Diff2.ts'
 import * as Dispose from '../Dispose/Dispose.ts'
 import * as FocusSourceAction from '../FocusSourceAction/FocusSourceAction.ts'
-import * as GetKeyBindings from '../GetKeyBindings/GetKeyBindings.ts'
+import { getKeyBindings, type KeyBinding } from '../GetKeyBindings/GetKeyBindings.ts'
 import * as HandleEditorDeleteLeft from '../HandleEditorDeleteLeft/HandleEditorDeleteLeft.ts'
 import * as HandleEditorType from '../HandleEditorType/HandleEditorType.ts'
 import * as HandleWheel from '../HandleWheel/HandleWheel.ts'
@@ -14,6 +14,8 @@ import * as Render2 from '../Render2/Render2.ts'
 import * as SelectCurrent from '../SelectCurrent/SelectCurrent.ts'
 import * as SelectItem from '../SelectItem/SelectItem.ts'
 import * as WrapCommand from '../SourceActionStates/SourceActionStates.ts'
+
+const getRegisteredKeyBindings: () => readonly KeyBinding[] = getKeyBindings
 
 export const commandMap = {
   'SourceActions.close': WrapCommand.wrapCommand(Close.close),
@@ -25,7 +27,7 @@ export const commandMap = {
   'SourceActions.focusNext': WrapCommand.wrapCommand(FocusSourceAction.focusNext),
   'SourceActions.focusPrevious': WrapCommand.wrapCommand(FocusSourceAction.focusPrevious),
   'SourceActions.getCommandIds': WrapCommand.getCommandIds,
-  'SourceActions.getKeyBindings': GetKeyBindings.getKeyBindings,
+  'SourceActions.getKeyBindings': getRegisteredKeyBindings,
   'SourceActions.handleEditorDeleteLeft': WrapCommand.wrapCommand(HandleEditorDeleteLeft.handleEditorDeleteLeft),
   'SourceActions.handleEditorType': WrapCommand.wrapCommand(HandleEditorType.handleEditorType),
   'SourceActions.handleWheel': WrapCommand.wrapCommand(HandleWheel.handleWheel),

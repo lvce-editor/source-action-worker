@@ -1,27 +1,12 @@
 import { test, expect } from '@jest/globals'
 import { getFinalDeltaY } from '../src/parts/GetFinalDeltaY/GetFinalDeltaY.ts'
 
-test('getFinalDeltaY returns 0 when content fits in height', () => {
-  const result = getFinalDeltaY(100, 20, 4)
-  expect(result).toBe(0)
-})
-
-test('getFinalDeltaY returns positive delta when content exceeds height', () => {
-  const result = getFinalDeltaY(50, 20, 4)
-  expect(result).toBe(30)
-})
-
-test('getFinalDeltaY handles empty items', () => {
-  const result = getFinalDeltaY(100, 20, 0)
-  expect(result).toBe(0)
-})
-
-test('getFinalDeltaY handles single item', () => {
-  const result = getFinalDeltaY(100, 20, 1)
-  expect(result).toBe(0)
-})
-
-test('getFinalDeltaY handles exact fit', () => {
-  const result = getFinalDeltaY(100, 20, 5)
-  expect(result).toBe(0)
+test.each([
+  ['when content fits in height', 100, 4, 0],
+  ['when content exceeds height', 50, 4, 30],
+  ['for empty items', 100, 0, 0],
+  ['for a single item', 100, 1, 0],
+  ['for an exact fit', 100, 5, 0],
+])('getFinalDeltaY returns the expected delta %s', (_description, height, itemCount, expected) => {
+  expect(getFinalDeltaY(height, 20, itemCount)).toBe(expected)
 })

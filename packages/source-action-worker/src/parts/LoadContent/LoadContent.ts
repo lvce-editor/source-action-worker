@@ -21,7 +21,6 @@ export const loadContent = async (state: SourceActionState): Promise<SourceActio
   const finalDeltaY = GetFinalDeltaY.getFinalDeltaY(height, itemHeight, total)
   return {
     ...state,
-    // @ts-ignore
     columnIndex,
     finalDeltaY,
     focusedIndex: newFocusedIndex,
