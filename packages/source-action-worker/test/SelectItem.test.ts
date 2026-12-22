@@ -45,7 +45,7 @@ test('selectItem applies edits from the selected code action', async () => {
   }
 
   await expect(selectItem(state, "Change spelling to 'abort'")).resolves.toBe(state)
-  expect(editorRpc.invocations).toEqual([
+  expect(editorRpc.invocations).toStrictEqual([
     ['Editor.applyDocumentEdits', 42, edits],
     ['Editor.updateDiagnostics', 42],
     ['Editor.closeWidget2', 42, WidgetId.SourceAction, 'SourceActions', WhenExpression.FocusSourceActions],
@@ -89,7 +89,7 @@ test('selectItem executes organize imports when the action has no edits', async 
   }
 
   await expect(selectItem(state, 'Organize Imports')).resolves.toBe(state)
-  expect(extensionManagementRpc.invocations).toEqual([
+  expect(extensionManagementRpc.invocations).toStrictEqual([
     [
       'Extensions.executeOrganizeImportsProvider',
       {
@@ -100,7 +100,7 @@ test('selectItem executes organize imports when the action has no edits', async 
       },
     ],
   ])
-  expect(editorRpc.invocations).toEqual([
+  expect(editorRpc.invocations).toStrictEqual([
     ['Editor.getLanguageId', 42],
     ['Editor.getText', 42],
     ['Editor.getUri', 42],
@@ -124,7 +124,9 @@ test('selectItem closes the widget when the selected action is no longer availab
   }
 
   await expect(selectItem(state, 'Unavailable action')).resolves.toBe(state)
-  expect(editorRpc.invocations).toEqual([['Editor.closeWidget2', 42, WidgetId.SourceAction, 'SourceActions', WhenExpression.FocusSourceActions]])
+  expect(editorRpc.invocations).toStrictEqual([
+    ['Editor.closeWidget2', 42, WidgetId.SourceAction, 'SourceActions', WhenExpression.FocusSourceActions],
+  ])
 })
 
 test('selectItem executes a source action by kind and applies its edits', async () => {
@@ -152,7 +154,7 @@ test('selectItem executes a source action by kind and applies its edits', async 
     items: [{ isFocused: true, kind: 'source.addMissingImports', name: 'Add All Missing Imports' }],
   }
   await expect(selectItem(state, 'Add All Missing Imports')).resolves.toBe(state)
-  expect(extensionManagementRpc.invocations).toEqual([
+  expect(extensionManagementRpc.invocations).toStrictEqual([
     [
       'Extensions.executeSourceActionProvider',
       { documentId: 42, languageId: 'typescript', text: 'export const c = a + 1', uri: 'file:///c.ts' },
@@ -168,5 +170,7 @@ test('selectItem does not execute an unrelated action kind', async () => {
   setEditorWorker(editorRpc)
   const state = { ...createDefaultState(), editorUid: 42, items: [{ isFocused: true, kind: 'quickfix', name: 'Unknown' }] }
   await expect(selectItem(state, 'Unknown')).resolves.toBe(state)
-  expect(editorRpc.invocations).toEqual([['Editor.closeWidget2', 42, WidgetId.SourceAction, 'SourceActions', WhenExpression.FocusSourceActions]])
+  expect(editorRpc.invocations).toStrictEqual([
+    ['Editor.closeWidget2', 42, WidgetId.SourceAction, 'SourceActions', WhenExpression.FocusSourceActions],
+  ])
 })

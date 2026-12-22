@@ -1,5 +1,5 @@
 import type { SourceActionState } from '../SourceActionState/SourceActionState.ts'
-import * as FindWidgetStates from '../SourceActionStates/SourceActionStates.ts'
+import * as SourceActionStates from '../SourceActionStates/SourceActionStates.ts'
 
 export const create = (uid: number, x: number, y: number, width: number, height: number, editorUid: number, editorLanguageId: string): void => {
   const state: SourceActionState = {
@@ -26,5 +26,5 @@ export const create = (uid: number, x: number, y: number, width: number, height:
     x: 0,
     y: 0,
   }
-  FindWidgetStates.set(uid, state, state)
+  SourceActionStates.set(uid, state, state)
 }

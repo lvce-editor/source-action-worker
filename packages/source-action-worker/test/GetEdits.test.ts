@@ -26,7 +26,7 @@ test('getEdits returns no edits when no isolated provider matches', async () => 
     }),
   )
 
-  await expect(getEdits(42)).resolves.toEqual([])
+  await expect(getEdits(42)).resolves.toStrictEqual([])
 })
 
 test('getEdits rejects an invalid isolated provider result', async () => {

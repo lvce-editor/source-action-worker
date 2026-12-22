@@ -11,7 +11,7 @@ test.skip('applyRender should return empty array for empty diffResult', () => {
   const newState = createDefaultState()
   const diffResult: readonly number[] = []
   const result = applyRender(oldState, newState, diffResult)
-  expect(result).toEqual([])
+  expect(result).toStrictEqual([])
 })
 
 test.skip('applyRender should call getRenderer for each diff type', () => {
@@ -28,7 +28,7 @@ test.skip('applyRender should call getRenderer for each diff type', () => {
   expect(getRendererSpy).toHaveBeenCalledTimes(2)
   expect(getRendererSpy).toHaveBeenCalledWith(DiffType.RenderContent)
   expect(getRendererSpy).toHaveBeenCalledWith(DiffType.RenderBounds)
-  expect(result).toEqual([['mock command'], ['mock command']])
+  expect(result).toStrictEqual([['mock command'], ['mock command']])
 
   getRendererSpy.mockRestore()
 })

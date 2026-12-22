@@ -14,7 +14,7 @@ test('getLines - returns document lines', async () => {
   set(mockRpc)
 
   const result = await getLines(1)
-  expect(result).toEqual(mockLines)
+  expect(result).toStrictEqual(mockLines)
 })
 
 test('getLines - returns empty document', async () => {
@@ -28,5 +28,5 @@ test('getLines - returns empty document', async () => {
   set(mockRpc)
 
   const result = await getLines(1)
-  expect(result).toEqual(mockLines)
+  expect(result).toStrictEqual(mockLines)
 })

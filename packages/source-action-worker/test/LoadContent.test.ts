@@ -70,6 +70,6 @@ test('starts with no focused item when there are no source actions', async () =>
 
   const result = await loadContent({ ...createDefaultState(), editorUid: 42 })
 
-  expect(result.items).toEqual([])
+  expect(result.items).toStrictEqual([])
   expect(result.focusedIndex).toBe(-1)
 })

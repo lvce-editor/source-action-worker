@@ -19,7 +19,7 @@ test('getPositionAtCursor - returns position at cursor', async () => {
   set(mockRpc)
 
   const result = await getPositionAtCursor(1)
-  expect(result).toEqual(mockPosition)
+  expect(result).toStrictEqual(mockPosition)
 })
 
 test('getPositionAtCursor - returns position at start of document', async () => {
@@ -38,5 +38,5 @@ test('getPositionAtCursor - returns position at start of document', async () => 
   set(mockRpc)
 
   const result = await getPositionAtCursor(1)
-  expect(result).toEqual(mockPosition)
+  expect(result).toStrictEqual(mockPosition)
 })
