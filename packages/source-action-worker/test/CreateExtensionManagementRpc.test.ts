@@ -11,7 +11,7 @@ test('createExtensionManagementRpc sends the port to extension management', asyn
 
   expect(rpc).toBeDefined()
   await rpc.dispose()
-  expect(editorRpc.invocations).toEqual([
+  expect(editorRpc.invocations).toStrictEqual([
     ['SendMessagePortToExtensionManagementWorker.sendMessagePortToExtensionManagementWorker', expect.anything(), 0],
   ])
 })
@@ -24,7 +24,7 @@ test('createExtensionManagementRpc wraps connection errors', async () => {
   })
 
   await expect(createExtensionManagementRpc()).rejects.toThrow('Failed to create extension management rpc')
-  expect(editorRpc.invocations).toEqual([
+  expect(editorRpc.invocations).toStrictEqual([
     ['SendMessagePortToExtensionManagementWorker.sendMessagePortToExtensionManagementWorker', expect.anything(), 0],
   ])
 })

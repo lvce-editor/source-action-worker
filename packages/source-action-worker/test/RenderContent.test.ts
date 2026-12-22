@@ -12,5 +12,5 @@ test('renderContent', () => {
 
   const result = renderContent(oldState, newState)
 
-  expect(result).toEqual([RenderMethod.SetDom2, 1, expect.anything()])
+  expect(result).toStrictEqual([RenderMethod.SetDom2, 1, expect.anything()])
 })

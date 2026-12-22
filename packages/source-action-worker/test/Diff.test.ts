@@ -6,7 +6,7 @@ import * as DiffType from '../src/parts/DiffType/DiffType.ts'
 test('returns no render changes for equal state', () => {
   const state = createDefaultState()
 
-  expect(diff(state, state)).toEqual([])
+  expect(diff(state, state)).toStrictEqual([])
 })
 
 test('returns render changes for updated content and bounds', () => {
@@ -19,7 +19,7 @@ test('returns render changes for updated content and bounds', () => {
     width: 200,
   }
 
-  expect(diff(state, updatedState)).toEqual([
+  expect(diff(state, updatedState)).toStrictEqual([
     DiffType.RenderEventListeners,
     DiffType.RenderItems,
     DiffType.RenderBounds,

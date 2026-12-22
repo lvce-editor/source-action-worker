@@ -9,5 +9,5 @@ test('renderFocusContext', () => {
 
   const result = renderFocusContext(oldState, newState)
 
-  expect(result).toEqual(['Viewlet.setFocusContext', WhenExpression.FocusSourceActions])
+  expect(result).toStrictEqual(['Viewlet.setFocusContext', WhenExpression.FocusSourceActions])
 })

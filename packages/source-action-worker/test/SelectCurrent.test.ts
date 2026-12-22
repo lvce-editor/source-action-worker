@@ -24,7 +24,7 @@ test('applies the focused code action', async () => {
   }
 
   await expect(selectCurrent(state)).resolves.toBe(state)
-  expect(editorRpc.invocations).toEqual([
+  expect(editorRpc.invocations).toStrictEqual([
     ['Editor.applyDocumentEdits', 42, edits],
     ['Editor.updateDiagnostics', 42],
     ['Editor.closeWidget2', 42, WidgetId.SourceAction, 'SourceActions', WhenExpression.FocusSourceActions],

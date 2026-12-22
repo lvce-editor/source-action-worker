@@ -5,12 +5,12 @@ import * as VirtualDomElements from '../src/parts/VirtualDomElements/VirtualDomE
 
 test('should return empty array when scrollBarHeight is 0', () => {
   const result = getScrollBarVirtualDom(0, 0)
-  expect(result).toEqual([])
+  expect(result).toStrictEqual([])
 })
 
 test('should return scrollbar virtual dom when scrollBarHeight is greater than 0', () => {
   const result = getScrollBarVirtualDom(100, 50)
-  expect(result).toEqual([
+  expect(result).toStrictEqual([
     {
       childCount: 1,
       className: `${ClassNames.ScrollBar} ${ClassNames.ScrollBarSmall}`,

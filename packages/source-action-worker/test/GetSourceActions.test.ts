@@ -31,12 +31,12 @@ test('merges provided code actions with unique contributed actions', async () =>
   setEditorWorker(editorRpc)
   setExtensionManagementWorker(extensionManagementRpc)
 
-  await expect(getEditorSourceActions(42)).resolves.toEqual([
+  await expect(getEditorSourceActions(42)).resolves.toStrictEqual([
     { edits: [], kind: 'quickfix', name: "Fix 'quotes' problem" },
     { kind: 'source.organizeImports', name: 'Organize Imports' },
     { kind: 'source.sortImports', name: 'Sort Imports' },
   ])
-  expect(extensionManagementRpc.invocations).toEqual([
+  expect(extensionManagementRpc.invocations).toStrictEqual([
     [
       'Extensions.executeCodeActionProviders',
       {
@@ -98,8 +98,8 @@ for (const applicationId of ['source', 'preview']) {
       },
     })
     setExtensionManagementWorker(extensionManagementRpc)
-    await expect(getEditorSourceActions(42)).resolves.toEqual([{ name: `${applicationId} action` }, { name: 'Organize Imports' }])
-    expect(extensionManagementRpc.invocations).toEqual([
+    await expect(getEditorSourceActions(42)).resolves.toStrictEqual([{ name: `${applicationId} action` }, { name: 'Organize Imports' }])
+    expect(extensionManagementRpc.invocations).toStrictEqual([
       [
         'Extensions.invokeForApplication',
         applicationId,
