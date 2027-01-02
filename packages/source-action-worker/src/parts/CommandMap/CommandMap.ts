@@ -7,6 +7,7 @@ import * as FocusSourceAction from '../FocusSourceAction/FocusSourceAction.ts'
 import { getKeyBindings, type KeyBinding } from '../GetKeyBindings/GetKeyBindings.ts'
 import * as HandleEditorDeleteLeft from '../HandleEditorDeleteLeft/HandleEditorDeleteLeft.ts'
 import * as HandleEditorType from '../HandleEditorType/HandleEditorType.ts'
+import * as HandleMouseDown from '../HandleMouseDown/HandleMouseDown.ts'
 import * as HandleWheel from '../HandleWheel/HandleWheel.ts'
 import * as Initialize from '../Initialize/Initialize.ts'
 import * as LoadContent from '../LoadContent/LoadContent.ts'
@@ -30,6 +31,7 @@ export const commandMap = {
   'SourceActions.getKeyBindings': getRegisteredKeyBindings,
   'SourceActions.handleEditorDeleteLeft': WrapCommand.wrapCommand(HandleEditorDeleteLeft.handleEditorDeleteLeft),
   'SourceActions.handleEditorType': WrapCommand.wrapCommand(HandleEditorType.handleEditorType),
+  'SourceActions.handleMouseDown': WrapCommand.wrapCommand(HandleMouseDown.handleMouseDown),
   'SourceActions.handleWheel': WrapCommand.wrapCommand(HandleWheel.handleWheel),
   'SourceActions.initialize': Initialize.initialize,
   'SourceActions.loadContent': WrapCommand.wrapCommand(LoadContent.loadContent),
