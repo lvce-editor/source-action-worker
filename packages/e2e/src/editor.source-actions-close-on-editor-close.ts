@@ -9,7 +9,7 @@ export const test: Test = async ({ Command, Editor, expect, Extension, FileSyste
   )
   await Command.execute('Preferences.update', { 'develop.sourceActionWorkerPath': sourceActionWorkerPath })
   const extensionUrl = import.meta.resolve('../fixtures/editor.source-actions')
-  await Extension.addWebExtension(extensionUrl)
+  await using _extension = await Extension.addWebExtension(extensionUrl)
   const tmpDir = await FileSystem.getTmpDir()
   await FileSystem.writeFile(`${tmpDir}/src/test.xyz`, 'globalThis.AbortSignal.abort()')
   await Main.openUri(`${tmpDir}/src/test.xyz`)
