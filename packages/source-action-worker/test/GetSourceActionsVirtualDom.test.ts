@@ -23,3 +23,8 @@ test('renders source actions and applies the focused index', () => {
   expect(result[4]).toMatchObject({ className: 'SourceActionItem' })
   expect(result[7]).toMatchObject({ className: 'SourceActionItem SourceActionItemFocused' })
 })
+
+test('the menu root prevents mousedown from moving focus away from the editor', () => {
+  const result = getSourceActionsVirtualDom([{ isFocused: false, name: 'Extract function' }])
+  expect(result[0]).toMatchObject({ className: 'Viewlet EditorSourceActions', onMouseDown: 'handleMouseDown' })
+})

@@ -20,6 +20,7 @@ const sourceActionsNode: VirtualDomNode = {
   childCount: 2,
   className: MergeClassNames.mergeClassNames(ClassNames.Viewlet, ClassNames.EditorSourceActions),
   onFocusIn: DomEventListenerFunctions.HandleFocusIn,
+  onMouseDown: DomEventListenerFunctions.HandleMouseDown,
   tabIndex: -1,
   type: VirtualDomElements.Div,
 }

@@ -1,4 +1,5 @@
 export const HandleWheel = 'handleWheel'
 export const HandleClick = 'handleClick'
+export const HandleMouseDown = 'handleMouseDown'
 export const HandleSourceActionClick = 'handleSourceActionClick'
 export const HandleFocusIn = 'handleFocusIn'

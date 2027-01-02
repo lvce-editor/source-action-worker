@@ -5,7 +5,12 @@ export const getEventListeners = (): readonly DomEventListener[] => {
   return [
     {
       name: DomEventListenerFunctions.HandleSourceActionClick,
-      params: ['handleSourceActionClick', 'event.target.dataset.name'],
+      params: ['EditorSourceAction.selectItem', 'event.target.dataset.name'],
+    },
+    {
+      name: DomEventListenerFunctions.HandleMouseDown,
+      params: ['EditorSourceAction.handleMouseDown'],
+      preventDefault: true,
     },
     {
       name: DomEventListenerFunctions.HandleWheel,
